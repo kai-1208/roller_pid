@@ -2,14 +2,16 @@
 #include "c610.hpp"
 #include "pid.hpp"
 
-CAN can1(PA_11, PA_12, (int)1e6); // CAN1 RX, CAN1 TX
+// CAN can1(PA_11, PA_12, (int)1e6); // CAN1 RX, CAN1 TX
+
+CAN can1(PB_12, PB_13, (int)1e6); // CAN1 RX, CAN1 TX
 C610 DJI(can1);
 DigitalIn sw1(BUTTON1);
 BufferedSerial pc(USBTX, USBRX, 115200);
 
 // pid
 const float Kp = 0.7;
-const float Ki = 0.35;
+const float Ki = 0.0;
 const float Kd = 0.0;
 
 PID wheel_pid[3] = {
@@ -59,10 +61,10 @@ void c610_send() {
 void button_read() {
     while (true) {
         if (sw1 == 0) {
-            wheel_pid[0].set_goal(14000);
-            wheel_pid[1].set_goal(-8000);
+            wheel_pid[0].set_goal(-9500);
+            wheel_pid[1].set_goal(-9500);
             wheel_pid[2].set_goal(10000);
-            // 0: 14000, 1: 12000, 2: 10000
+            // 0: 14000, 1: 10000, 2: 10000
         } else {
             wheel_pid[0].set_goal(0);
             wheel_pid[1].set_goal(0);
